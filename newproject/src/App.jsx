@@ -1,37 +1,31 @@
 import { useState } from "react";
-import "./App.css";   // link CSS file
 
 export default function App() {
-  const [course, setCourse] = useState("");
-  const [courses, setCourses] = useState([]);
+  const [event, setEvent] = useState("");
+  const [events, setEvents] = useState([]);
 
-  const handleAdd = (e) => {
-    e.preventDefault();
-    if (course.trim() === "") return;
-
-    setCourses([...courses, course]);
-    setCourse("");
+  const addEvent = () => {
+    if (event.trim() === "") return;
+    setEvents([...events, event]);
+    setEvent("");
   };
 
   return (
-    <div className="container">
-      <h1>Course Registration</h1>
+    <div style={{ padding: "20px" }}>
+      <h2>Event Calendar</h2>
 
-      <form onSubmit={handleAdd} className="form">
-        <input
-          type="text"
-          placeholder="Enter course name"
-          value={course}
-          onChange={(e) => setCourse(e.target.value)}
-          className="input"
-        />
-        <button className="btn">Register</button>
-      </form>
+      <input
+        type="text"
+        placeholder="Enter Event"
+        value={event}
+        onChange={(e) => setEvent(e.target.value)}
+      />
 
-      <h2>Registered Courses</h2>
-      <ul className="course-list">
-        {courses.map((c, i) => (
-          <li key={i}>{c}</li>
+      <button onClick={addEvent}>Add Event</button>
+
+      <ul>
+        {events.map((ev, i) => (
+          <li key={i}>{ev}</li>
         ))}
       </ul>
     </div>
