@@ -1,0 +1,42 @@
+/* Page wrapper */
+.container {
+  margin: 30px;
+  font-family: Arial, sans-serif;
+}
+
+/* Form layout */
+.form {
+  margin-bottom: 20px;
+}
+
+/* Input box styling */
+.input {
+  padding: 8px;
+  width: 220px;
+  margin-right: 10px;
+  border: 1px solid #999;
+  border-radius: 4px;
+}
+
+/* Button styling */
+.btn {
+  padding: 8px 14px;
+  background-color: #4caf50;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* Button hover effect */
+.btn:hover {
+  background-color: #45a049;
+}
+
+/* Course list items (fixed: no white background) */
+.course-list li {
+  background: transparent;   /* removed white background */
+  padding: 6px;
+  margin-bottom: 5px;
+  border-bottom: 1px solid #ccc; /* clean underline instead */
+}
